@@ -243,15 +243,15 @@ export const collegePage: SitePage = {
   // pleine largeur justifiés, encadrés « Comment ? » repliables (retour du 19/10/2026).
   hideTitle: true,
   wideText: true,
-  // En tête de page : image « Schéma_image_collège » (salle de classe + messages), sur fond
-  // bleu ciel (retour du 06/11/2026). « Pour qui ? » suit directement.
+  // En tête de page : image « Schéma_image_collège » (salle de classe + messages), en pleine
+  // largeur comme la photo de l'accueil (retour du 28/11/2026). « Pour qui ? » suit directement.
   banner: {
     src: '/images/schema-image-college.webp',
     srcSmall: '/images/schema-image-college-900.webp',
     smallWidth: 900,
-    width: 1376,
-    height: 768,
-    alt: 'Salle de classe lumineuse avec livres, globe, ordinateur, microscope et matériel créatif. Messages : « Un collège-lycée pour tous les profils ! », « Pour révéler les talents singuliers de chacun ! », « Un apprentissage adapté à chaque projet ! », « Quel que soit votre domaine de prédilection ou la filière choisie ! », « On s’adapte au mode de fonctionnement de chacun ».'
+    width: 1920,
+    height: 1080,
+    alt: 'Salle de classe lumineuse avec livres, globe, ordinateur, microscope et matériel créatif. Messages : « Un collège-lycée pour tous les profils ! », « Pour révéler les talents singuliers de chacun ! », « Un apprentissage autour de chaque projet ! », « Quel que soit votre domaine de prédilection ou la filière choisie ! », « On s’adapte au mode de fonctionnement de chacun ».'
   },
   // Source : brief « Contenu site Internet », page collège.
   blocks: [

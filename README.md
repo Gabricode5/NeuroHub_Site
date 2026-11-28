@@ -58,6 +58,6 @@ La page Contact n'utilise aucun serveur : à l'envoi, le formulaire ouvre la mes
 ## Accessibilité
 
 - Structure sémantique, lien d'évitement, focus visibles, navigation clavier.
-- Panneau d'accessibilité (engrenage en haut à droite) : contraste renforcé, taille du texte, police adaptée dyslexie, mode concentration, réduction des animations. Réglages mémorisés dans le navigateur.
+- Panneau d'accessibilité (engrenage en haut à droite) : contraste renforcé, taille du texte, mode concentration, réduction des animations. Réglages mémorisés dans le navigateur.
 - Toutes les animations (apparition au scroll, flèche « Découvrir le collège », citations qui défilent) sont coupées sous `prefers-reduced-motion` ou avec le bouton « Réduire les animations ».
 - Contrastes vérifiés au ratio WCAG AA (4,5:1) pour chaque couleur de texte sur son fond ; texte justifié sans coupure de mots, aligné à gauche sur mobile et dans les cartes.

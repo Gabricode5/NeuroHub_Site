@@ -12,7 +12,6 @@
     <p class="m-0 mb-1 font-bold text-ink">Accessibilité</p>
     <button type="button" data-a11y="high-contrast" aria-pressed="false" class="w-full rounded border border-blue-deep px-2 py-1 text-left text-sm">Contraste renforcé</button>
     <div class="flex gap-2"><button type="button" data-font="-" class="flex-1 rounded border border-blue-deep py-1 text-sm" aria-label="Réduire la taille du texte">A−</button><button type="button" data-font="+" class="flex-1 rounded border border-blue-deep py-1 text-sm" aria-label="Augmenter la taille du texte">A+</button></div>
-    <button type="button" data-a11y="dyslexic" aria-pressed="false" class="w-full rounded border border-blue-deep px-2 py-1 text-left text-sm">Police adaptée dyslexie</button>
     <button type="button" data-a11y="focus-mode" aria-pressed="false" class="w-full rounded border border-blue-deep px-2 py-1 text-left text-sm">Mode concentration</button>
     <button type="button" data-a11y="motion-off" aria-pressed="false" class="w-full rounded border border-blue-deep px-2 py-1 text-left text-sm">Réduire les animations</button>
   </div>
@@ -53,10 +52,12 @@
 </style>
 <script>
   const root = document.body; const key = 'cdn-a11y';
-  const trackedClasses = ['high-contrast', 'dyslexic', 'focus-mode', 'motion-off'];
+  const trackedClasses = ['high-contrast', 'focus-mode', 'motion-off'];
   const systemReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const savedRaw = localStorage.getItem(key);
   const saved = savedRaw ? JSON.parse(savedRaw) : { classes: systemReducedMotion ? ['motion-off'] : [], scale: 0 };
+  // Ignore les réglages retirés (ex. ancien mode « dyslexie ») encore mémorisés.
+  saved.classes = saved.classes.filter((c: string) => trackedClasses.includes(c));
   for (const c of saved.classes) root.classList.add(c); document.documentElement.style.fontSize = `${100 + saved.scale * 10}%`;
   document.querySelectorAll<HTMLButtonElement>('[data-a11y]').forEach(b => { if (saved.classes.includes(b.dataset.a11y)) b.setAttribute('aria-pressed', 'true'); });
   const persist = () => localStorage.setItem(key, JSON.stringify({ classes: trackedClasses.filter(c => root.classList.contains(c)), scale: saved.scale }));

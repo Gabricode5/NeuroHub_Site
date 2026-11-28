@@ -99,7 +99,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); }
 @keyframes draw-in { to { stroke-dashoffset:0; } }
 
 body.high-contrast { color:#000; background:#fff; } body.high-contrast .bg-blue-deep, body.high-contrast .hero { background:#000 !important; } body.high-contrast .text-white { color:#fff !important; } body.high-contrast .button-primary { background:#000; color:#fff; border-color:#fff; } body.high-contrast .card { border:2px solid #000; box-shadow:none; background:#fff; }
-body.dyslexic { font-family: var(--font-dyslexic); letter-spacing:.035em; word-spacing:.08em; } body.focus-mode main > section:not(:hover):not(:focus-within) { opacity:.35; } body.focus-mode main > section:focus-within, body.focus-mode main > section:hover { opacity:1; }
+body.focus-mode main > section:not(:hover):not(:focus-within) { opacity:.35; } body.focus-mode main > section:focus-within, body.focus-mode main > section:hover { opacity:1; }
 
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }

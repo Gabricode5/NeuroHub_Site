@@ -12,8 +12,8 @@ export default {
         ink: 'rgb(var(--color-ink-rgb) / <alpha-value>)'
       },
       fontFamily: {
-        sans: ['Atkinson Hyperlegible', 'Arial', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'Times New Roman', 'serif']
+        sans: ['Lexend', 'Arial', 'sans-serif'],
+        serif: ['Lexend', 'Arial', 'sans-serif']
       }
     }
   }

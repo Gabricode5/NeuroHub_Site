@@ -47,11 +47,10 @@
 
   /* Pas d'ombres décoratives : le relief vient du contraste de fond ou d'un filet 1px. */
 
-  /* Typographie : serif éditorial pour les titres (voix propre, pas générique),
-     sans-serif ultra-lisible pour le corps. */
-  --font-sans: "Atkinson Hyperlegible", Arial, sans-serif;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-dyslexic: Verdana, Arial, sans-serif;
+  /* Typographie : Lexend pour tout le site, titres et corps (retour du 28/11/2026).
+     --font-serif est gardé pour les titres et citations, même famille. */
+  --font-sans: "Lexend", Arial, sans-serif;
+  --font-serif: "Lexend", Arial, sans-serif;
 
   /* Layout */
   --container-max-width: 1200px;

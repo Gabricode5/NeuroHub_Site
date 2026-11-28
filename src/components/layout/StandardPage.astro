@@ -32,18 +32,16 @@ const splitTerm = (item: string) => {
 {page.quotes && <QuoteCarousel quotes={page.quotes} image={page.quotesImage} />}
 {page.banner && (
   <div class="std-banner">
-    <div class="wrap">
-      <img
-        src={page.banner.src}
-        srcset={page.banner.srcSmall ? `${page.banner.srcSmall} ${page.banner.smallWidth ?? 800}w, ${page.banner.src} ${page.banner.width}w` : undefined}
-        sizes="min(100vw, 72rem)"
-        width={page.banner.width}
-        height={page.banner.height}
-        alt={page.banner.alt}
-        loading="eager"
-        decoding="async"
-      />
-    </div>
+    <img
+      src={page.banner.src}
+      srcset={page.banner.srcSmall ? `${page.banner.srcSmall} ${page.banner.smallWidth ?? 800}w, ${page.banner.src} ${page.banner.width}w` : undefined}
+      sizes="100vw"
+      width={page.banner.width}
+      height={page.banner.height}
+      alt={page.banner.alt}
+      loading="eager"
+      decoding="async"
+    />
   </div>
 )}
 {coverImage && (
@@ -280,9 +278,16 @@ const splitTerm = (item: string) => {
   .std-card-filled strong { color: inherit; }
 
   /* Encart image en tête de page (collège) : fond bleu ciel, image posée sur une carte blanche. */
-  .std-banner { background: #E0F4FF; border-bottom: 1px solid var(--color-blue-soft); padding-block: clamp(2rem, 5vh, 3.5rem); }
-  /* Image encadrée de blanc, un peu plus grande qu'avant (retour du 06/11/2026). */
-  .std-banner img { display: block; width: min(100%, 72rem); height: auto; margin-inline: auto; padding: clamp(0.75rem, 2vw, 1.5rem); background: #fff; border-radius: var(--radius-md, 8px); box-shadow: 0 14px 30px -18px rgba(39, 115, 178, 0.6); }
+  .std-banner { border-bottom: 1px solid var(--color-blue-soft); }
+  /* Image en pleine largeur, bord à bord, comme la photo de l'accueil (retour du 28/11/2026).
+     Les messages font partie de l'image : pas de recadrage, la hauteur suit le ratio. */
+  .std-banner img { display: block; width: 100%; height: auto; }
+  /* Écrans en paysage : l'image occupe tout l'écran sous le bandeau, comme l'accueil
+     (hauteur réelle du bandeau mesurée par ScrollFX). En portrait, un remplissage plein
+     écran couperait les bulles sur les côtés : l'image garde alors sa hauteur naturelle. */
+  @media (min-aspect-ratio: 4/3) {
+    .std-banner img { height: calc(100svh - var(--header-height)); object-fit: cover; object-position: center 40%; }
+  }
   .std-quote figcaption { margin-top: 1rem; font-weight: 700; color: var(--color-blue-deep); }
 
   .std-with-figure { display: grid; gap: 2rem; align-items: start; }

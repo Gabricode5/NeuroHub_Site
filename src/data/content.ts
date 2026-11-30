@@ -151,8 +151,12 @@ export interface SitePage {
   quotesImage?: string;
   /** Bouton affiché tout en bas de la page. */
   endCta?: { href: string; label: string };
-  /** Image en tête de page, dans un encart bleu ciel. */
-  banner?: { src: string; srcSmall?: string; smallWidth?: number; width: number; height: number; alt: string };
+  /** En-tête plein écran : photo + messages en vrai texte (voir MessageHero.astro). */
+  messageHero?: {
+    label: string;
+    photo: { src: string; srcSmall?: string; smallWidth?: number; width: number; height: number };
+    messages: string[];
+  };
   blocks: PageBlock[];
 }
 
@@ -242,15 +246,18 @@ export const collegePage: SitePage = {
   // pleine largeur justifiés, encadrés « Comment ? » repliables (retour du 19/10/2026).
   hideTitle: true,
   wideText: true,
-  // En tête de page : image « Schéma_image_collège » (salle de classe + messages), en pleine
-  // largeur comme la photo de l'accueil (retour du 28/11/2026). « Pour qui ? » suit directement.
-  banner: {
-    src: '/images/schema-image-college.webp',
-    srcSmall: '/images/schema-image-college-900.webp',
-    smallWidth: 900,
-    width: 1920,
-    height: 1080,
-    alt: 'Salle de classe lumineuse avec livres, globe, ordinateur, microscope et matériel créatif. Messages : « Un collège-lycée pour tous les profils ! », « Pour révéler les talents singuliers de chacun ! », « Un apprentissage autour de chaque projet ! », « Quel que soit votre domaine de prédilection ou la filière choisie ! », « On s’adapte au mode de fonctionnement de chacun ».'
+  // En tête de page : même photo plein écran que l'accueil, avec les messages du visuel
+  // « Schéma_image_collège » refaits en vrai texte (retour du 01/12/2026). « Pour qui ? » suit.
+  messageHero: {
+    label: 'Le collège-lycée en quelques mots',
+    photo: { src: '/images/soutenir-bg.webp', srcSmall: '/images/soutenir-bg-900.webp', smallWidth: 900, width: 1774, height: 887 },
+    messages: [
+      'Un collège-lycée pour tous les profils !',
+      'Pour révéler les talents singuliers de chacun !',
+      'Un apprentissage autour de chaque projet !',
+      'On s’adapte au mode de fonctionnement de chacun',
+      'Quel que soit votre domaine de prédilection ou la filière choisie !'
+    ]
   },
   // Source : brief « Contenu site Internet », page collège.
   blocks: [
@@ -376,6 +383,12 @@ export const collegePage: SitePage = {
         'L’ensemble des parents-accompagnants sont formés à la pédagogie et aux approches d’accompagnement par l’enseignant directeur et l’éducatrice spécialisée référente.',
         'Il est indispensable d’adhérer à la vision et aux principes du Collège de la Neurodiversité pour pouvoir assurer la mission d’accompagnement des jeunes dans le respect de l’autodétermination et du potentiel de chacun.'
       ]
+    },
+    {
+      // Formulaire de pré-inscription HelloAsso en bas de page (retour du 01/12/2026).
+      id: 'pre-inscription',
+      title: 'Pré-inscription',
+      custom: 'preinscription'
     }
   ]
 };
@@ -415,6 +428,31 @@ export const soutenirPage: SitePage = {
 
 // Page Contact (retour du 05/11/2026) : formulaire « Échangeons » qui ouvre la messagerie
 // du visiteur (mailto), sans serveur.
+// Cartes « Adhésion » (page L'association) et « Dons » (page Nous soutenir), avec un bouton
+// vers HelloAsso (retour du 01/12/2026). Textes repris des pages HelloAsso de l'association.
+export const helloassoCards = {
+  adhesion: {
+    eyebrow: 'Adhésion 2026-2027',
+    title: 'Devenez membre de l’association',
+    body: [
+      'En adhérant à notre association, vous participez à l’évolution de notre société vers la neurodiversité, à travers l’éducation et les projets menés au **Collège de la Neurodiversité**.',
+      'Vous vous engagez à faire respecter la dignité, les besoins et l’autodétermination des personnes neurodivergentes, et vous reconnaissez les grands principes de notre charte de la neurodiversité (disponible dans le formulaire d’adhésion).'
+    ],
+    button: 'Adhérer',
+    note: 'Formulaire sécurisé sur HelloAsso.'
+  },
+  dons: {
+    eyebrow: 'Don ponctuel ou mensuel',
+    title: 'Faire un don en ligne',
+    body: [
+      'HelloAsso n’applique aucun frais et reverse **l’intégralité de votre don** à l’association.',
+      'Votre don ouvre droit à une **réduction d’impôt** : un don de 50 € ne vous coûte que 17 €.'
+    ],
+    button: 'Faire un don',
+    note: 'Paiement sécurisé sur HelloAsso.'
+  }
+};
+
 export const contact = {
   subject: 'Contact depuis le site',
   intro: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez-nous.',

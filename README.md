@@ -37,8 +37,8 @@ Les pages internes utilisent toutes le même gabarit, `src/components/layout/Sta
 Toutes les images servies sont dans `public/images/`, en WebP allégé :
 
 - `membres/` : photos de l'équipe (288 × 288, recadrées sur le visage).
-- `soutenir-bg*.webp` : photo de fond de l'accueil ; `oip.jpg.webp` : fond de « Pourquoi soutenir l'école ? ».
-- `schema-image-college*.webp` : image d'en-tête du collège-lycée.
+- `soutenir-bg*.webp` : photo de fond de l'accueil et du collège-lycée ; `oip.jpg.webp` : fond de « Pourquoi soutenir l'école ? ».
+- Les messages en tête du collège-lycée sont du vrai texte posé sur la photo (`messageHero` dans `src/data/content.ts`, rendu par `src/components/layout/MessageHero.astro`).
 - `papillon-livre-2.webp`, `papillion.png` : dessins d'Inès Ramdani.
 
 Tout ce qui est dans `public/` est publié avec le site : n'y laisser que les images utilisées.
@@ -49,7 +49,9 @@ Tout ce qui est dans `public/` est publié avec le site : n'y laisser que les im
 
 ## HelloAsso
 
-Trois widgets HelloAsso (`src/components/blocks/HelloAssoWidget.astro`) : vignette d'adhésion sous l'équipe (page L'association), formulaire de dons (Nous soutenir), formulaire de pré-inscription (page Pré-inscription). Leur hauteur s'ajuste automatiquement au contenu envoyé par HelloAsso.
+- **Adhésion** (sous l'équipe, page L'association) et **dons** (page Nous soutenir) : cartes du site (`src/components/blocks/HelloAssoCard.astro`, textes `helloassoCards` dans `src/data/content.ts`) avec un bouton vers la page HelloAsso.
+- **Pré-inscription** (page Pré-inscription et bas du collège-lycée) : formulaire HelloAsso intégré (`src/components/blocks/HelloAssoWidget.astro`), dont la hauteur s'ajuste au contenu.
+- Les liens HelloAsso sont dans `src/data/site.ts` (`helloasso`).
 
 ## Formulaire de contact
 

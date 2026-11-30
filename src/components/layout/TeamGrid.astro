@@ -1,7 +1,7 @@
 ---
 // Grille des membres / conseil d'administration. Photos à ajouter : voir README.
-import HelloAssoWidget from '../blocks/HelloAssoWidget.astro';
-import { porteurs as content } from '../../data/content';
+import HelloAssoCard from '../blocks/HelloAssoCard.astro';
+import { porteurs as content, helloassoCards } from '../../data/content';
 import { site } from '../../data/site';
 import { accent } from '../../lib/accents';
 
@@ -52,9 +52,9 @@ const accentByName: Record<string, string> = {
   </div>
 ))}
 
-{/* Adhésion : vignette HelloAsso (retour du 30/11/2026), adresse dans site.ts. */}
-<div class="mt-10">
-  <HelloAssoWidget src={site.helloasso.adhesion} title="Adhésion au Collège de la Neurodiversité (HelloAsso)" height={513} maxWidth="22rem" payment={false} />
+{/* Adhésion : carte avec bouton vers HelloAsso (retour du 01/12/2026), lien dans site.ts. */}
+<div class="mt-12">
+  <HelloAssoCard card={helloassoCards.adhesion} href={site.helloasso.adhesion} variant="orange" />
 </div>
 
 <style>

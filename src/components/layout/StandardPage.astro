@@ -8,11 +8,14 @@ import Todo from '../ui/Todo.astro';
 import TeamGrid from './TeamGrid.astro';
 import ContactForm from '../blocks/ContactForm.astro';
 import HelloAssoWidget from '../blocks/HelloAssoWidget.astro';
+import HelloAssoCard from '../blocks/HelloAssoCard.astro';
 import { site } from '../../data/site';
 import QuoteCarousel from '../blocks/QuoteCarousel.astro';
+import MessageHero from './MessageHero.astro';
 import Button from '../ui/Button.astro';
 import { rich } from '../../lib/rich';
 import { accent } from '../../lib/accents';
+import { helloassoCards } from '../../data/content';
 import type { SitePage } from '../../data/content';
 
 interface Props {
@@ -32,20 +35,7 @@ const splitTerm = (item: string) => {
 <div class:list={['std-page', page.wideText && 'std-wide']}>
 <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro} hidden={page.hideTitle} />
 {page.quotes && <QuoteCarousel quotes={page.quotes} image={page.quotesImage} />}
-{page.banner && (
-  <div class="std-banner">
-    <img
-      src={page.banner.src}
-      srcset={page.banner.srcSmall ? `${page.banner.srcSmall} ${page.banner.smallWidth ?? 800}w, ${page.banner.src} ${page.banner.width}w` : undefined}
-      sizes="100vw"
-      width={page.banner.width}
-      height={page.banner.height}
-      alt={page.banner.alt}
-      loading="eager"
-      decoding="async"
-    />
-  </div>
-)}
+{page.messageHero && <MessageHero {...page.messageHero} />}
 {coverImage && (
   <div class="wrap pb-4 pt-10 md:pt-14">
     <img
@@ -117,7 +107,7 @@ const splitTerm = (item: string) => {
     {block.custom === 'team' && <TeamGrid />}
     {block.custom === 'contact' && <ContactForm />}
     {block.custom === 'dons' && (
-      <div class="mt-6"><HelloAssoWidget src={site.helloasso.dons} title="Faire un don au Collège de la Neurodiversité (HelloAsso)" height={700} maxWidth="26rem" /></div>
+      <div class="mt-8"><HelloAssoCard card={helloassoCards.dons} href={site.helloasso.dons} variant="cta" /></div>
     )}
     {block.custom === 'preinscription' && (
       <div class="mt-6"><HelloAssoWidget src={site.helloasso.preinscription} title="Formulaire de pré-inscription scolaire 2027-2028 (HelloAsso)" height={750} /></div>
@@ -285,17 +275,6 @@ const splitTerm = (item: string) => {
   .std-note .std-text p { font-size: 1.15rem; line-height: 1.95; margin-bottom: 1.4rem; }
   .std-card-filled strong { color: inherit; }
 
-  /* Encart image en tête de page (collège) : fond bleu ciel, image posée sur une carte blanche. */
-  .std-banner { border-bottom: 1px solid var(--color-blue-soft); }
-  /* Image en pleine largeur, bord à bord, comme la photo de l'accueil (retour du 28/11/2026).
-     Les messages font partie de l'image : pas de recadrage, la hauteur suit le ratio. */
-  .std-banner img { display: block; width: 100%; height: auto; }
-  /* Écrans en paysage : l'image occupe tout l'écran sous le bandeau, comme l'accueil
-     (hauteur réelle du bandeau mesurée par ScrollFX). En portrait, un remplissage plein
-     écran couperait les bulles sur les côtés : l'image garde alors sa hauteur naturelle. */
-  @media (min-aspect-ratio: 4/3) {
-    .std-banner img { height: calc(100svh - var(--header-height)); object-fit: cover; object-position: center 40%; }
-  }
   .std-quote figcaption { margin-top: 1rem; font-weight: 700; color: var(--color-blue-deep); }
 
   .std-with-figure { display: grid; gap: 2rem; align-items: start; }

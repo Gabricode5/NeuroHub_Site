@@ -26,8 +26,10 @@ export const site = {
   // Widgets HelloAsso (retour du 30/11/2026) : adhésion (page association), dons (page
   // Nous soutenir), pré-inscription (page Pré-inscription, bouton de l'accueil).
   helloasso: {
-    adhesion: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/adhesions/adhesion-au-college-de-la-neurodiversite-2026-2027/widget-vignette',
-    dons: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/formulaires/1/widget?view=form',
+    // Adhésion et dons : pages HelloAsso ouvertes par les cartes du site (retour du 01/12/2026).
+    adhesion: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/adhesions/adhesion-au-college-de-la-neurodiversite-2026-2027',
+    dons: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/formulaires/1',
+    // Pré-inscription : formulaire intégré dans la page (widget).
     preinscription: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/adhesions/pre-inscription-scolaire-2027-2028/widget'
   },
 

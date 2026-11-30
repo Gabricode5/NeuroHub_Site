@@ -1,0 +1,45 @@
+---
+// Carte « Adhésion » ou « Dons » au style du site, avec un bouton vers la page HelloAsso
+// (retour du 01/12/2026) : remplace les vignettes HelloAsso intégrées, trop petites et
+// impossibles à mettre en forme. Textes dans data/content.ts (helloassoCards), liens dans
+// data/site.ts (helloasso).
+import Button from '../ui/Button.astro';
+import { rich } from '../../lib/rich';
+
+interface Props {
+  card: { eyebrow: string; title: string; body: string[]; button: string; note: string };
+  href: string;
+  variant?: 'orange' | 'cta';
+}
+const { card, href, variant = 'orange' } = Astro.props;
+---
+<article class="ha-card">
+  <p class="ha-card-eyebrow">{card.eyebrow}</p>
+  <h3 class="ha-card-title">{card.title}</h3>
+  {card.body.map((p) => <p class="ha-card-text" set:html={rich(p)} />)}
+  <div class="ha-card-action">
+    <Button href={href} variant={variant} class="!min-h-[56px] !px-7 !py-3.5 !text-[1.2rem]">{card.button}</Button>
+    <p class="ha-card-note">{card.note}</p>
+  </div>
+</article>
+
+<style>
+  .ha-card {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: #fff;
+    color: var(--color-ink);
+    border: 1px solid var(--color-blue-soft);
+    border-top: 6px solid transparent;
+    border-image: linear-gradient(90deg, #00B6FF, #7C3AED, #FF005D, #FF8A3D, #8DC63F) 1;
+    box-shadow: 0 18px 40px -20px rgba(39, 115, 178, 0.5);
+  }
+  .ha-card-eyebrow { margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 700; color: var(--color-blue-deep); }
+  .ha-card-title { margin: 0 0 1rem; font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.25; }
+  .ha-card-text { margin: 0 0 0.9rem; text-align: left; }
+  .ha-card-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+  .ha-card-note { margin: 0; font-size: 0.95rem; color: var(--color-ink); }
+
+  :global(body.high-contrast) .ha-card { border-color: #000; }
+</style>

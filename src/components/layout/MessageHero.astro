@@ -1,0 +1,94 @@
+---
+// En-tête plein écran à messages (page collège-lycée, retour du 01/12/2026) : même photo et
+// même hauteur que l'accueil, avec les bulles du visuel « Schéma_image_collège » refaites en
+// vrai texte. Elles ne sont jamais coupées : posées comme sur le visuel en écran large,
+// empilées sur mobile. Lisibles par les lecteurs d'écran (liste), photo décorative.
+import { rich } from '../../lib/rich';
+
+interface Props {
+  photo: { src: string; srcSmall?: string; smallWidth?: number; width: number; height: number };
+  /** Messages dans l'ordre du visuel : haut gauche, haut droite, centre, bas gauche, bas droite. */
+  messages: string[];
+  label: string;
+}
+const { photo, messages, label } = Astro.props;
+---
+<section class="msg-hero" aria-label={label}>
+  <img
+    class="msg-hero-bg"
+    src={photo.src}
+    srcset={photo.srcSmall ? `${photo.srcSmall} ${photo.smallWidth ?? 900}w, ${photo.src} ${photo.width}w` : undefined}
+    sizes="100vw"
+    width={photo.width}
+    height={photo.height}
+    alt=""
+    loading="eager"
+    decoding="async"
+  />
+  <div class="msg-hero-veil" aria-hidden="true"></div>
+  <ul class="msg-hero-list wrap">
+    {messages.map((m, i) => <li class={`msg-bubble msg-bubble-${i + 1}`} set:html={rich(m)} />)}
+  </ul>
+</section>
+
+<style>
+  .msg-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* Comme l'accueil : tout l'écran sous le bandeau (hauteur réelle mesurée par ScrollFX). */
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-blue-soft);
+  }
+  .msg-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  /* Voile léger : la photo reste lumineuse, les bulles ressortent. */
+  .msg-hero-veil { position: absolute; inset: 0; z-index: -1; background: rgba(16, 42, 78, 0.18); }
+
+  .msg-hero-list {
+    list-style: none;
+    margin: 0 auto;
+    padding-block: 2rem;
+    width: 100%;
+    display: grid;
+    gap: 1rem;
+    /* Mobile : bulles empilées, centrées, pas plus larges qu'une colonne de lecture. */
+    grid-template-columns: minmax(0, 30rem);
+    justify-content: center;
+  }
+  .msg-bubble {
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--color-ink);
+    border: 2px solid rgba(39, 115, 178, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Écran large : bulles disposées comme sur le visuel d'origine (5 zones). */
+  @media (min-width: 44rem) {
+    .msg-hero-list {
+      padding-block: clamp(2rem, 6vh, 4rem);
+      min-height: calc(100svh - var(--header-height));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      align-content: space-between;
+      gap: clamp(1.5rem, 5vh, 3.5rem) 1.5rem;
+    }
+    .msg-bubble { font-size: clamp(1.2rem, 1.6vw, 1.75rem); padding: 1.1rem 1.6rem; }
+    .msg-bubble-1 { grid-column: 1 / span 5; grid-row: 1; justify-self: start; }
+    .msg-bubble-2 { grid-column: 8 / span 5; grid-row: 1; justify-self: end; }
+    .msg-bubble-3 { grid-column: 4 / span 6; grid-row: 2; justify-self: center; }
+    .msg-bubble-4 { grid-column: 1 / span 5; grid-row: 3; justify-self: start; }
+    .msg-bubble-5 { grid-column: 7 / span 6; grid-row: 3; justify-self: end; }
+  }
+
+  :global(body.high-contrast) .msg-hero-veil { background: rgba(0, 0, 0, 0.6); }
+  :global(body.high-contrast) .msg-bubble { background: #fff; border-color: #000; }
+</style>

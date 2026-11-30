@@ -7,6 +7,8 @@ import Section from './Section.astro';
 import Todo from '../ui/Todo.astro';
 import TeamGrid from './TeamGrid.astro';
 import ContactForm from '../blocks/ContactForm.astro';
+import HelloAssoWidget from '../blocks/HelloAssoWidget.astro';
+import { site } from '../../data/site';
 import QuoteCarousel from '../blocks/QuoteCarousel.astro';
 import Button from '../ui/Button.astro';
 import { rich } from '../../lib/rich';
@@ -114,6 +116,12 @@ const splitTerm = (item: string) => {
 
     {block.custom === 'team' && <TeamGrid />}
     {block.custom === 'contact' && <ContactForm />}
+    {block.custom === 'dons' && (
+      <div class="mt-6"><HelloAssoWidget src={site.helloasso.dons} title="Faire un don au Collège de la Neurodiversité (HelloAsso)" height={700} maxWidth="26rem" /></div>
+    )}
+    {block.custom === 'preinscription' && (
+      <div class="mt-6"><HelloAssoWidget src={site.helloasso.preinscription} title="Formulaire de pré-inscription scolaire 2027-2028 (HelloAsso)" height={750} /></div>
+    )}
 
     {block.subsections && (
       <div class:list={[block.subsectionsLayout === 'cards' ? 'std-sub-grid' : 'std-sub-stack']}>

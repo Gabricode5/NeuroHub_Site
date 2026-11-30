@@ -1,0 +1,44 @@
+---
+// Widget HelloAsso intégré (adhésion, dons, pré-inscription). Les adresses sont dans
+// data/site.ts. HelloAsso envoie la hauteur de son contenu par postMessage : le script
+// ajuste la hauteur de l'iframe pour éviter une barre de défilement interne.
+interface Props {
+  src: string;
+  /** Titre lu par les lecteurs d'écran (obligatoire pour une iframe accessible). */
+  title: string;
+  /** Hauteur de départ, avant que HelloAsso n'envoie la sienne. */
+  height: number;
+  /** Largeur maximale du widget (ex. '26rem') ; pleine largeur par défaut. */
+  maxWidth?: string;
+  /** Paiement autorisé dans l'iframe (dons, adhésion, pré-inscription). */
+  payment?: boolean;
+}
+const { src, title, height, maxWidth, payment = true } = Astro.props;
+---
+<iframe
+  class="helloasso-widget"
+  data-helloasso
+  src={src}
+  title={title}
+  loading="lazy"
+  allowtransparency="true"
+  allow={payment ? "payment 'self' https://paymenthub.helloassopay.com/ https://helloasso.com/" : undefined}
+  style={`height: ${height}px;${maxWidth ? ` max-width: ${maxWidth};` : ''}`}
+></iframe>
+
+<style>
+  /* Centré dans la largeur du contenu (retour du 30/11/2026). */
+  .helloasso-widget { display: block; width: 100%; margin-inline: auto; border: none; }
+</style>
+
+<script>
+  // Un seul écouteur pour tous les widgets de la page.
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.helloasso.com') return;
+    const height = Number(e.data?.height);
+    if (!height) return;
+    document.querySelectorAll<HTMLIFrameElement>('iframe[data-helloasso]').forEach((frame) => {
+      if (frame.contentWindow === e.source) frame.style.height = `${height}px`;
+    });
+  });
+</script>

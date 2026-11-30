@@ -17,9 +17,19 @@ export const site = {
 
   contactEmail: 'collegedelaneurodiversite@gmail.com',
 
-  // Lien HelloAsso du bouton « Adhésion à l'association » (page association), à renseigner.
-  // Tant qu'il est vide, le bouton mène à la page Contact.
-  adhesionUrl: '',
+  // Clé Web3Forms du formulaire de contact (retour du 30/11/2026) : à obtenir gratuitement
+  // sur https://web3forms.com avec l'adresse contactEmail ; les messages arrivent dans
+  // cette boîte. Cette clé peut être publique. Tant qu'elle est vide, le formulaire ouvre
+  // la messagerie du visiteur (mailto).
+  web3formsKey: '',
+
+  // Widgets HelloAsso (retour du 30/11/2026) : adhésion (page association), dons (page
+  // Nous soutenir), pré-inscription (page Pré-inscription, bouton de l'accueil).
+  helloasso: {
+    adhesion: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/adhesions/adhesion-au-college-de-la-neurodiversite-2026-2027/widget-vignette',
+    dons: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/formulaires/1/widget?view=form',
+    preinscription: 'https://www.helloasso.com/associations/college-de-la-neurodiversite/adhesions/pre-inscription-scolaire-2027-2028/widget'
+  },
 
   nav: [
     { href: '/', label: 'Accueil' },

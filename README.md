@@ -19,6 +19,7 @@ npm run preview   # voir le site final en local
 | `/association` | L'association | `src/pages/association.astro` |
 | `/college` | Le collège-lycée | `src/pages/college.astro` |
 | `/soutenir` | Nous soutenir | `src/pages/soutenir.astro` |
+| `/pre-inscription` | Pré-inscription (hors menu, bouton de l'accueil) | `src/pages/pre-inscription.astro` |
 | `/contact` | Nous contacter | `src/pages/contact.astro` |
 
 Les pages internes utilisent toutes le même gabarit, `src/components/layout/StandardPage.astro`, qui affiche les blocs décrits dans `src/data/content.ts`.
@@ -26,7 +27,7 @@ Les pages internes utilisent toutes le même gabarit, `src/components/layout/Sta
 ## Où modifier quoi
 
 - **Un texte** → `src/data/content.ts`. Dans les textes, `**gras**` et `*italique*` sont reconnus.
-- **Le menu, l'e-mail de contact, le lien HelloAsso d'adhésion** → `src/data/site.ts`.
+- **Le menu, l'e-mail de contact, les adresses des widgets HelloAsso** (adhésion, dons, pré-inscription) → `src/data/site.ts`.
 - **Une couleur** → `src/styles/tokens.css` ; palette des cartes et vignettes → `src/lib/accents.ts`.
 - **L'ordre des sections de l'accueil** → `src/pages/index.astro`.
 - **L'en-tête, le pied de page, le panneau d'accessibilité (engrenage)** → `src/components/layout/`.
@@ -44,12 +45,18 @@ Tout ce qui est dans `public/` est publié avec le site : n'y laisser que les im
 
 ## À compléter avant la mise en ligne
 
-- **Adhésion** : renseigner `adhesionUrl` (lien HelloAsso) dans `src/data/site.ts`. Tant qu'il est vide, le bouton mène à la page Contact.
-- **Dons financiers** (page Nous soutenir) : intégrer le module de dons en ligne et préciser la déductibilité fiscale.
+- **Dons financiers** (page Nous soutenir) : préciser la déductibilité fiscale des dons.
+
+## HelloAsso
+
+Trois widgets HelloAsso (`src/components/blocks/HelloAssoWidget.astro`) : vignette d'adhésion sous l'équipe (page L'association), formulaire de dons (Nous soutenir), formulaire de pré-inscription (page Pré-inscription). Leur hauteur s'ajuste automatiquement au contenu envoyé par HelloAsso.
 
 ## Formulaire de contact
 
-La page Contact n'utilise aucun serveur : à l'envoi, le formulaire ouvre la messagerie du visiteur avec un e-mail pré-rempli vers l'adresse `contactEmail` de `src/data/site.ts`.
+Le formulaire de la page Contact envoie les messages par [Web3Forms](https://web3forms.com) (gratuit, sans serveur à maintenir) dans la boîte `contactEmail` de `src/data/site.ts`.
+
+- **Activer l'envoi** : sur web3forms.com, saisir l'adresse `contactEmail` ; la clé d'accès arrive par e-mail. La copier dans `web3formsKey` (`src/data/site.ts`). Cette clé peut être publique.
+- **Tant que `web3formsKey` est vide**, le formulaire ouvre la messagerie du visiteur avec un e-mail pré-rempli (mailto) ; rien ne se passe si le visiteur n'a pas d'application de messagerie configurée.
 
 ## Déploiement
 

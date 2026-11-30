@@ -20,9 +20,8 @@ export interface PillarItem {
 export const hero = {
   title: 'Collège de la Neurodiversité',
   lead: 'Permettre à chaque jeune d’accéder aux apprentissages, de développer ses propres talents, et de trouver sa place en société.',
-  // Pré-inscription : mène au formulaire de contact de la page Nous soutenir (en attendant
-  // un formulaire dédié).
-  cta: { href: '/contact', label: 'Pré-inscription' },
+  // Pré-inscription : mène à la page dédiée avec le formulaire HelloAsso (retour du 30/11/2026).
+  cta: { href: '/pre-inscription', label: 'Pré-inscription' },
   scrollCue: { href: '#besoin', label: 'Découvrir le collège' },
   intentionText: 'Projet d’établissement éducatif et inclusif adapté aux profils neuro-atypiques (TND : TSA, TDAH, DYS, etc.). Ouverture pour septembre 2027.'
 };
@@ -100,8 +99,8 @@ export interface PageBlock {
   body?: string[];
   /** Liens d’action affichés sous le texte. */
   links?: { href: string; label: string }[];
-  /** Module riche à insérer : équipe ou formulaire de contact. */
-  custom?: 'team' | 'contact';
+  /** Module riche à insérer : équipe, formulaire de contact, widgets HelloAsso (dons, pré-inscription). */
+  custom?: 'team' | 'contact' | 'dons' | 'preinscription';
   /** Note personnalisée pour l’encadré « à compléter ». */
   todo?: string;
   /** Mention de sources, affichée en petit sous le contenu du bloc. */
@@ -395,7 +394,8 @@ export const soutenirPage: SitePage = {
       id: 'dons-financiers',
       title: 'Dons financiers',
       body: ['Votre don soutient directement l’ouverture et le fonctionnement du collège-lycée.'],
-      todo: 'Intégrer le module de dons en ligne (HelloAsso ou équivalent) et préciser la déductibilité fiscale.'
+      // Formulaire de dons HelloAsso (retour du 30/11/2026), adresse dans site.ts.
+      custom: 'dons'
     },
     {
       id: 'dons-en-nature',
@@ -417,9 +417,23 @@ export const soutenirPage: SitePage = {
 // du visiteur (mailto), sans serveur.
 export const contact = {
   subject: 'Contact depuis le site',
-  intro: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez-nous : votre messagerie s’ouvrira avec un e-mail prêt à envoyer.',
+  intro: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez-nous.',
+  // Ajouté à l'intro seulement sans clé Web3Forms (envoi par la messagerie du visiteur).
+  introMailto: 'Votre messagerie s’ouvrira avec un e-mail prêt à envoyer.',
   submitLabel: 'Envoyer le message',
   note: 'Vous pouvez aussi nous écrire directement à'
+};
+
+// Page Pré-inscription : formulaire HelloAsso (retour du 30/11/2026), adresse dans site.ts.
+export const preinscriptionPage: SitePage = {
+  navLabel: 'Pré-inscription',
+  route: '/pre-inscription',
+  title: 'Pré-inscription',
+  eyebrow: 'Rentrée 2027',
+  wideText: true,
+  intro: 'Pré-inscrivez votre enfant au Collège de la Neurodiversité pour l’année scolaire 2027-2028.',
+  endCta: { href: '/contact', label: 'Une question ? Nous contacter' },
+  blocks: [{ id: 'formulaire', title: 'Formulaire de pré-inscription', custom: 'preinscription' }]
 };
 
 export const contactPage: SitePage = {

@@ -1,6 +1,6 @@
 ---
 // Grille des membres / conseil d'administration. Photos à ajouter : voir README.
-import Button from '../ui/Button.astro';
+import HelloAssoWidget from '../blocks/HelloAssoWidget.astro';
 import { porteurs as content } from '../../data/content';
 import { site } from '../../data/site';
 import { accent } from '../../lib/accents';
@@ -52,10 +52,9 @@ const accentByName: Record<string, string> = {
   </div>
 ))}
 
-{/* Adhésion (retour du 26/10/2026) : lien HelloAsso à renseigner dans site.ts (adhesionUrl) ;
-    en attendant, le bouton mène à la page Contact. */}
+{/* Adhésion : vignette HelloAsso (retour du 30/11/2026), adresse dans site.ts. */}
 <div class="mt-10">
-  <Button href={site.adhesionUrl || '/contact'} variant="orange" class="!min-h-[56px] !px-7 !py-3.5 !text-[1.3rem]">Adhésion à l’association</Button>
+  <HelloAssoWidget src={site.helloasso.adhesion} title="Adhésion au Collège de la Neurodiversité (HelloAsso)" height={513} maxWidth="22rem" payment={false} />
 </div>
 
 <style>

@@ -82,7 +82,9 @@ import { hero } from '../../data/content';
     color: #fff;
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   }
-  .home-hero-art { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto -2.5rem; }
+  /* Le dessin touche l'encadré sans être caché par lui : le chevauchement (-0.75rem) reste
+     dans la marge transparente du bas de l'image, même en petit format (retour du 30/11/2026). */
+  .home-hero-art { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto -0.75rem; }
   .home-hero-card {
     position: relative;
     padding: 1.6rem 1.75rem;

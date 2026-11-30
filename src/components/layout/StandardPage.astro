@@ -326,6 +326,14 @@ const splitTerm = (item: string) => {
   }
   .std-sub-card:first-child { background: var(--color-blue-pale); }
   .std-sub-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+  /* Mobile : titres de cartes plus petits et cartes moins rembourrées, pour que les titres
+     tiennent sur 2 lignes au lieu de 4 (retour du 30/11/2026). */
+  @media (max-width: 40rem) {
+    .std-sub-title { font-size: 1.2rem; gap: 0.6rem; }
+    .std-sub-card { padding: 1.25rem 1.1rem 1.35rem; }
+    .std-sub-details > summary { gap: 0.6rem; }
+    .std-sub-plus { width: 2.25rem; height: 2.25rem; }
+  }
   .std-sub-icon {
     display: inline-flex;
     align-items: center;

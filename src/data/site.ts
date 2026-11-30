@@ -13,7 +13,7 @@ export const site = {
   logoIconSrc: '/images/logo-icon.png',
 
   // N° RNA (répertoire national des associations) : source fiche projet officielle.
-  legalLine: 'Collège de la neurodiversité · N° RNA : W912017337',
+  legalLine: 'Collège de la neurodiversité · N° RNA : W912017337',
 
   contactEmail: 'collegedelaneurodiversite@gmail.com',
 

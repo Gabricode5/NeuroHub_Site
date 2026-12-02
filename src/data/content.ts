@@ -256,7 +256,7 @@ export const collegePage: SitePage = {
       'Pour révéler les talents singuliers de chacun !',
       'Un apprentissage autour de chaque projet !',
       'On s’adapte au mode de fonctionnement de chacun',
-      'Quel que soit votre domaine de prédilection ou la filière choisie !'
+      'Quel que soit le domaine de prédilection ou la filière choisie !'
     ]
   },
   // Source : brief « Contenu site Internet », page collège.

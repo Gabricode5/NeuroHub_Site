@@ -1,62 +1,36 @@
 ---
-// Widget HelloAsso intégré (adhésion, dons, pré-inscription). Les adresses sont dans
-// data/site.ts. HelloAsso envoie la hauteur de son contenu par postMessage : le script
-// ajuste la hauteur pour éviter une barre de défilement interne.
-//
-// Agrandissement (retour du 01/12/2026) : les vignettes HelloAsso ont une largeur fixe et
-// paraissaient petites à côté du site. Sur écran large, le widget est agrandi d'un bloc
-// (`zoom`) : HelloAsso garde sa mise en page, tout est simplement plus grand. Sur mobile,
-// taille normale pour tenir dans l'écran.
+// Formulaire HelloAsso intégré. HelloAsso envoie la hauteur de son contenu par
+// postMessage : on l'applique à l'iframe pour éviter un défilement interne.
 interface Props {
   src: string;
-  /** Titre lu par les lecteurs d'écran (obligatoire pour une iframe accessible). */
   title: string;
-  /** Hauteur de départ, avant que HelloAsso n'envoie la sienne. */
+  /** Hauteur en attendant celle envoyée par HelloAsso. */
   height: number;
-  /** Largeur du widget avant agrandissement (ex. '26rem') ; pleine largeur par défaut. */
-  maxWidth?: string;
-  /** Agrandissement sur écran large (1 = taille d'origine). */
-  zoom?: number;
-  /** Paiement autorisé dans l'iframe (dons, adhésion, pré-inscription). */
-  payment?: boolean;
 }
-const { src, title, height, maxWidth = '100%', zoom = 1, payment = true } = Astro.props;
+const { src, title, height } = Astro.props;
 ---
-<div class="ha-wrap" style={`--ha-w: ${maxWidth}; --ha-h: ${height}px; --ha-zoom: ${zoom};`}>
-  <iframe
-    class="ha-frame"
-    data-helloasso
-    src={src}
-    title={title}
-    loading="lazy"
-    allowtransparency="true"
-    allow={payment ? "payment 'self' https://paymenthub.helloassopay.com/ https://helloasso.com/" : undefined}
-  ></iframe>
-</div>
+<iframe
+  class="ha-frame"
+  data-helloasso
+  src={src}
+  title={title}
+  style={`height: ${height}px`}
+  loading="lazy"
+  allowtransparency="true"
+  allow="payment 'self' https://paymenthub.helloassopay.com/ https://helloasso.com/"
+></iframe>
 
 <style>
-  /* Centré dans la largeur du contenu (retour du 30/11/2026). */
-  .ha-wrap { width: min(100%, var(--ha-w)); height: var(--ha-h); margin-inline: auto; overflow: hidden; }
-  .ha-frame { display: block; width: 100%; height: 100%; border: none; }
-  @media (min-width: 48rem) {
-    .ha-wrap { width: min(100%, calc(var(--ha-w) * var(--ha-zoom))); height: calc(var(--ha-h) * var(--ha-zoom)); }
-    .ha-frame {
-      width: calc(100% / var(--ha-zoom));
-      height: var(--ha-h);
-      transform: scale(var(--ha-zoom));
-      transform-origin: 0 0;
-    }
-  }
+  .ha-frame { display: block; width: 100%; border: none; }
 </style>
 
 <script>
-  // Un seul écouteur pour tous les widgets de la page : HelloAsso envoie sa hauteur.
   window.addEventListener('message', (e) => {
     if (e.origin !== 'https://www.helloasso.com') return;
     const height = Number(e.data?.height);
     if (!height) return;
     document.querySelectorAll<HTMLIFrameElement>('iframe[data-helloasso]').forEach((frame) => {
-      if (frame.contentWindow === e.source) frame.parentElement?.style.setProperty('--ha-h', `${height}px`);
+      if (frame.contentWindow === e.source) frame.style.height = `${height}px`;
     });
   });
 </script>

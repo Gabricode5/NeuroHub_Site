@@ -1,12 +1,11 @@
-// Source unique de tout le contenu éditorial (textes + chiffres) du site.
-// Un chiffre, un titre, une bio : une seule place où le modifier.
+// Tous les textes du site. Sources : fiche projet officielle (accueil) et brief
+// « Contenu site Internet » de l'association (pages internes).
 
 export interface TeamMember {
   name: string;
   role: string;
-  bio?: string;
   initials: string;
-  /** Photo (ex. '/images/membres/pascaline.webp') ; à défaut, initiales dans le cercle. */
+  /** Sinon, les initiales s'affichent dans le cercle. */
   photo?: string;
 }
 
@@ -15,20 +14,15 @@ export interface PillarItem {
   text: string;
 }
 
-// Page d'accueil entièrement alignée sur la fiche projet officielle de l'association
-// (PDF « Collège de la Neurodiversité », 2 pages). Rien ici qui ne vienne de ce document.
 export const hero = {
   title: 'Collège de la Neurodiversité',
   lead: 'Permettre à chaque jeune d’accéder aux apprentissages, de développer ses propres talents, et de trouver sa place en société.',
-  // Pré-inscription : mène à la page dédiée avec le formulaire HelloAsso (retour du 30/11/2026).
   cta: { href: '/pre-inscription', label: 'Pré-inscription' },
   scrollCue: { href: '#besoin', label: 'Découvrir le collège' },
   intentionText: 'Projet d’établissement éducatif et inclusif adapté aux profils neuro-atypiques (TND : TSA, TDAH, DYS, etc.). Ouverture pour septembre 2027.'
 };
 
-// « Notre ambition / Nous bâtissons » : reprise intégrale de la fiche projet (page 1).
 export const ambition = {
-  eyebrow: 'Nous bâtissons',
   title: 'Notre ambition',
   items: [
     'Une société qui accueille la neurodiversité.',
@@ -40,7 +34,6 @@ export const ambition = {
 };
 
 export const besoin = {
-  eyebrow: 'Adapté à tous les jeunes de 10 à 18 ans, y compris aux profils neuro-atypiques',
   title: 'Adapté à tous les jeunes de 10 à 18 ans, y compris aux profils neuro-atypiques',
   paragraphs: [
     'Dans un contexte de déscolarisation qui s’intensifie au collège, liée aux difficultés, au manque d’aménagements et aux enjeux identitaires exposant la santé mentale, l’Association du Collège de la Neurodiversité apporte une solution alternative pour :'
@@ -53,7 +46,6 @@ export const besoin = {
 };
 
 export const projet = {
-  eyebrow: 'Ce que le projet met en œuvre',
   title: 'Un modèle innovant pour répondre aux besoins',
   pillars: [
     { title: 'Une réponse éducative concrète', text: 'Effectifs réduits et apprentissages adaptés.' },
@@ -64,9 +56,6 @@ export const projet = {
 };
 
 export const porteurs = {
-  eyebrow: 'Gouvernance',
-  title: 'Gouvernance de l’association',
-  // Source : brief « Contenu site Internet », page association, partie 3.
   board: [
     { name: 'Pascaline Ravera', role: 'Présidente',
       initials: 'PR', photo: '/images/membres/pascaline-ravera.webp' },
@@ -86,74 +75,53 @@ export const porteurs = {
   ] as TeamMember[]
 };
 
-// ————————————————————————————————————————————————————————————————
-// Pages internes (arborescence du site). Une page = une entrée du menu.
-// Un bloc avec `body` est rédigé ; un bloc `todo` affiche un encadré
-// « à compléter » ; `custom` insère un module existant (équipe, tableau…).
-// ————————————————————————————————————————————————————————————————
+// Pages internes, rendues par components/layout/StandardPage.astro.
+// Dans tous les textes : **gras** et *italique* (voir lib/rich.ts).
 
 export interface PageBlock {
   id: string;
   title: string;
-  /** Paragraphes rédigés. */
   body?: string[];
-  /** Liens d’action affichés sous le texte. */
-  links?: { href: string; label: string }[];
-  /** Module riche à insérer : équipe, formulaire de contact, widgets HelloAsso (dons, pré-inscription). */
-  custom?: 'team' | 'contact' | 'dons' | 'preinscription';
-  /** Note personnalisée pour l’encadré « à compléter ». */
-  todo?: string;
-  /** Mention de sources, affichée en petit sous le contenu du bloc. */
-  sources?: string;
-  /** Citation affichée en tête de bloc. */
-  quote?: { text: string; author: string };
-  /** Image affichée avant le texte (src = version pleine taille, srcSmall = 800px). */
-  figure?: { src: string; srcSmall?: string; width: number; height: number; alt: string };
-  /** Liste à puces (après `body`), précédée d'une phrase d'introduction optionnelle. */
   listIntro?: string;
   list?: string[];
-  /** 'cards' : la liste s'affiche en grille de cartes colorées numérotées. */
+  /** Liste en grille de cartes colorées ; « **Terme** : texte » donne un titre à la carte. */
   listStyle?: 'cards';
-  /** 'cards' : les sous-parties s'affichent en grille de cartes (2 colonnes). */
+  /** Sous-parties en grille de cartes repliables. */
   subsectionsLayout?: 'cards';
-  /** 'callout' : le texte du bloc est posé dans un encadré coloré ; 'shadow' : idem, avec ombre portée. */
+  /** Texte dans un encadré ('shadow' : avec ombre portée). */
   variant?: 'callout' | 'shadow';
-  /** Sous-parties (titre de niveau 3), affichées après le reste du bloc. */
+  /** Module inséré après le texte. */
+  custom?: 'team' | 'contact' | 'dons' | 'preinscription';
   subsections?: PageSubsection[];
 }
 
-// Dans tous les textes de page : **gras** et *italique* (voir lib/rich.ts).
 export interface PageSubsection {
   title: string;
-  /** Pictogramme décoratif (masqué aux lecteurs d'écran). */
+  /** Pictogramme décoratif, masqué aux lecteurs d'écran. */
   icon?: string;
   body?: string[];
+  /** Affichée en cartes colorées. */
   list?: string[];
-  listStyle?: 'cards';
-  /** 'note' : encadré teinté (ex. définition). */
+  /** Encadré teinté (définition). */
   variant?: 'note';
-  /** Pleine largeur dans une grille de cartes. */
+  /** Pleine largeur dans la grille de cartes. */
   wide?: boolean;
 }
 
 export interface SitePage {
   navLabel: string;
   route: string;
-  /** Description de la page dans Google et les aperçus de partage (~150 caractères). */
+  /** Pour Google et les aperçus de partage, ~150 caractères. */
   description: string;
   title: string;
-  eyebrow: string;
   intro?: string;
-  /** Textes pleine largeur, justifiés, sans paragraphe d'intro agrandi. */
-  wideText?: boolean;
-  /** Titre de page masqué visuellement (conservé pour les lecteurs d'écran). */
+  /** Titre réservé aux lecteurs d'écran. */
   hideTitle?: boolean;
-  /** Citations qui défilent en tête de page (encart + dessin). */
+  /** Citations qui défilent en tête de page. */
   quotes?: { text: string; author: string }[];
   quotesImage?: string;
-  /** Bouton affiché tout en bas de la page. */
   endCta?: { href: string; label: string };
-  /** En-tête plein écran : photo + messages en vrai texte (voir MessageHero.astro). */
+  /** En-tête plein écran : photo + bulles de texte. */
   messageHero?: {
     label: string;
     photo: { src: string; srcSmall?: string; smallWidth?: number; width: number; height: number };
@@ -167,19 +135,12 @@ export const associationPage: SitePage = {
   route: '/association',
   description: 'Association loi 1901, le Collège de la Neurodiversité agit pour une société qui accueille la neurodiversité : vision, principes, gouvernance, adhésion.',
   title: 'L’association',
-  eyebrow: 'Notre structure',
-  // Titre masqué à l'écran (gardé pour les lecteurs d'écran) ; tous les textes sur toute la
-  // largeur du contenu, justifiés, même taille (retours du 19/10/2026).
   hideTitle: true,
-  wideText: true,
-  // Citations qui défilent en tête de page, dans un encart bleu ciel avec le dessin
-  // « papillon livre 2 » d'Inès (retour du 26/10/2026).
   quotes: [
     { text: 'Pour que les personnes neurodivergentes puissent vivre de manière authentique tout en arrivant à participer à la société. Arrêter de survivre en mode camouflé et commencer à s’épanouir vraiment, en étant soi sans peur. Arrêter de cacher ses particularités (stims, façon de parler, sensibilités sensorielles, etc.) pour éviter le rejet, les jugements ou la discrimination.', author: 'Inès, membre de l’association' },
     { text: 'Il existe des mondes intérieurs si riches, si sensibles, si lumineux, qu’ils apprennent souvent à se cacher pour survivre. Si nous apprenons à mieux voir une autre manière d’être au monde, nous serons capables d’accomplir les plus belles choses.', author: 'Josef Schovanec, écrivain, philosophe autiste' }
   ],
   quotesImage: '/images/papillon-livre-2.webp',
-  // Source : brief « Contenu site Internet », page association (parties 1 à 3 + rapports d’activité).
   blocks: [
     {
       id: 'qui-sommes-nous',
@@ -245,13 +206,7 @@ export const collegePage: SitePage = {
   route: '/college',
   description: 'Un collège-lycée pour tous les profils : pédagogie individualisée et portée par les projets, pour les jeunes de 10 à 18 ans, y compris neuro-atypiques.',
   title: 'Le collège-lycée',
-  eyebrow: 'Le projet éducatif',
-  // Titre masqué à l'écran (gardé pour les lecteurs d'écran), image pleine page, textes
-  // pleine largeur justifiés, encadrés « Comment ? » repliables (retour du 19/10/2026).
   hideTitle: true,
-  wideText: true,
-  // En tête de page : même photo plein écran que l'accueil, avec les messages du visuel
-  // « Schéma_image_collège » refaits en vrai texte (retour du 01/12/2026). « Pour qui ? » suit.
   messageHero: {
     label: 'Le collège-lycée en quelques mots',
     photo: { src: '/images/soutenir-bg.webp', srcSmall: '/images/soutenir-bg-900.webp', smallWidth: 900, width: 1774, height: 887 },
@@ -263,7 +218,6 @@ export const collegePage: SitePage = {
       'Quel que soit le domaine de prédilection ou la filière choisie !'
     ]
   },
-  // Source : brief « Contenu site Internet », page collège.
   blocks: [
     {
       id: 'pour-qui',
@@ -285,7 +239,6 @@ export const collegePage: SitePage = {
         {
           title: 'Une pédagogie qui révèle les talents',
           icon: '🌟',
-          listStyle: 'cards',
           list: [
             '**Acquérir le socle commun** de connaissances et de compétences, en respectant le rythme et les forces de chacun.',
             '**Redonner du sens aux apprentissages** grâce à une approche individualisée et à des projets concrets, qui permettent d’explorer, créer, expérimenter.',
@@ -380,7 +333,6 @@ export const collegePage: SitePage = {
     {
       id: 'organisation-participative',
       title: 'Organisation participative',
-      // Encadré ombré (retour du 05/11/2026).
       variant: 'shadow',
       body: [
         'Notre collège se veut participatif avec l’implication des familles pour accompagner les jeunes 1 jour par semaine, avec un fonctionnement sous forme de roulement.',
@@ -389,7 +341,6 @@ export const collegePage: SitePage = {
       ]
     },
     {
-      // Formulaire de pré-inscription HelloAsso en bas de page (retour du 01/12/2026).
       id: 'pre-inscription',
       title: 'Pré-inscription',
       custom: 'preinscription'
@@ -402,9 +353,6 @@ export const soutenirPage: SitePage = {
   route: '/soutenir',
   description: 'Soutenez l’ouverture du Collège de la Neurodiversité : don en ligne, dons en nature, bénévolat et mécénat de compétences.',
   title: 'Agir et nous soutenir',
-  eyebrow: 'Construisons ensemble',
-  // Textes justifiés, bouton « Nous contacter » en fin de page (retour du 05/11/2026).
-  wideText: true,
   endCta: { href: '/contact', label: 'Nous contacter' },
   intro: 'Le projet a besoin de locaux, de financements et de compétences. Chaque contribution compte.',
   blocks: [
@@ -412,7 +360,6 @@ export const soutenirPage: SitePage = {
       id: 'dons-financiers',
       title: 'Dons financiers',
       body: ['Votre don soutient directement l’ouverture et le fonctionnement du collège-lycée.'],
-      // Formulaire de dons HelloAsso (retour du 30/11/2026), adresse dans site.ts.
       custom: 'dons'
     },
     {
@@ -427,14 +374,11 @@ export const soutenirPage: SitePage = {
         '**Devenez bénévole et partagez vos talents pour participer concrètement à des actions qui font la différence !**',
         'Le Collège de la Neurodiversité fait appel à de nombreuses compétences humaines et techniques. Que ce soit pour le fonctionnement du collège au quotidien, dans l’accompagnement des jeunes, ou en fonction de chaque projet individuel métier ou projet collectif utile, nous avons besoin de vous pour donner la chance à chacun de sortir d’une impasse et de réaliser ses rêves !'
       ]
-    },
+    }
   ]
 };
 
-// Page Contact (retour du 05/11/2026) : formulaire « Échangeons » qui ouvre la messagerie
-// du visiteur (mailto), sans serveur.
-// Cartes « Adhésion » (page L'association) et « Dons » (page Nous soutenir), avec un bouton
-// vers HelloAsso (retour du 01/12/2026). Textes repris des pages HelloAsso de l'association.
+// Textes repris des pages HelloAsso de l'association.
 export const helloassoCards = {
   adhesion: {
     eyebrow: 'Adhésion 2026-2027',
@@ -461,20 +405,17 @@ export const helloassoCards = {
 export const contact = {
   subject: 'Contact depuis le site',
   intro: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez-nous.',
-  // Ajouté à l'intro seulement sans clé Web3Forms (envoi par la messagerie du visiteur).
+  // Seulement sans clé Web3Forms (envoi par mailto).
   introMailto: 'Votre messagerie s’ouvrira avec un e-mail prêt à envoyer.',
   submitLabel: 'Envoyer le message',
   note: 'Vous pouvez aussi nous écrire directement à'
 };
 
-// Page Pré-inscription : formulaire HelloAsso (retour du 30/11/2026), adresse dans site.ts.
 export const preinscriptionPage: SitePage = {
   navLabel: 'Pré-inscription',
   route: '/pre-inscription',
   description: 'Pré-inscrivez votre enfant au Collège de la Neurodiversité pour l’année scolaire 2027-2028, grâce au formulaire en ligne.',
   title: 'Pré-inscription',
-  eyebrow: 'Rentrée 2027',
-  wideText: true,
   intro: 'Pré-inscrivez votre enfant au Collège de la Neurodiversité pour l’année scolaire 2027-2028.',
   endCta: { href: '/contact', label: 'Une question ? Nous contacter' },
   blocks: [{ id: 'formulaire', title: 'Formulaire de pré-inscription', custom: 'preinscription' }]
@@ -485,14 +426,10 @@ export const contactPage: SitePage = {
   route: '/contact',
   description: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez à l’association du Collège de la Neurodiversité.',
   title: 'Nous contacter',
-  eyebrow: 'Contact',
-  wideText: true,
   blocks: [{ id: 'echangeons', title: 'Échangeons', custom: 'contact' }]
 };
 
-// Nouvelle section homepage (source : fiche projet officielle, page 2).
 export const pourquoiSoutenir = {
-  eyebrow: 'Pour soutenir le projet',
   title: 'Pourquoi soutenir le projet ?',
   reasons: [
     'Prévenir les ruptures de parcours et le décrochage scolaire.',

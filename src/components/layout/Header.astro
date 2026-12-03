@@ -7,22 +7,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === currentPath;
 ---
 <header id="site-header" class="site-header-banner sticky top-0 z-40 border-b border-blue-soft/60 py-5">
-  {/* Fond dégradé pleine largeur (retour présidente du 06/10/2026) : le bandeau avec logo
-      intégré ne reste lisible qu'en grand (vu précédemment, 391px = trop gros) ou illisible
-      en petit (48px = texte imprononçable) — pas de taille qui marche pour les deux à la
-      fois sur UNE image. Solution : juste le dégradé en fond (pas de texte dedans), logo +
-      nom en vrais éléments HTML par-dessus, toujours nets quelle que soit la taille.
-      Contraste vérifié sur toute la largeur du dégradé : l'encre foncée du texte (#313232)
-      tient 5.73:1 minimum (AA) ; le bleu profond (état actif) tombe à 2.24:1 sur la zone
-      lavande — encre utilisée partout ici (nav + logo), sûre dans tous les cas. Logo sur
-      socle blanc plein (.logo-chip) et bouton burger (déjà fond blanc) : contraste garanti
-      en interne, indépendant du dégradé derrière. */}
   <div class="site-bar flex items-center justify-between gap-4">
     <a href="/" aria-label="Accueil — Collège de la Neurodiversité" class="shrink-0">
-      {/* Logo + nom en une image vraiment transparente (retour présidente du 08/10/2026) :
-          pas de socle blanc nécessaire, elle se pose directement sur le dégradé. Recadrée
-          depuis le fichier d'origine qui avait ~55% de marge transparente autour du
-          contenu réel. Hauteur fixe modeste (leçon du bandeau précédent : pas trop gros). */}
       <img src="/images/header-logo-full.webp" width="1227" height="220" class="header-logo-img" alt="Collège de la Neurodiversité" loading="eager" decoding="async" />
     </a>
 
@@ -42,7 +28,6 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
       </ul>
     </nav>
 
-    {/* Burger (mobile uniquement) + engrenage d'accessibilité, tout au bout du bandeau. */}
     <div class="header-actions">
       <button
         id="nav-toggle"
@@ -66,13 +51,10 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
     background-size: cover;
     background-position: center;
   }
-  /* Bandeau étiré jusqu'aux bords de l'écran (retour du 26/10/2026) : pas de conteneur
-     centré, simple marge latérale fluide. Logo et liens grandissent avec l'écran. */
   .site-bar { padding-inline: clamp(1rem, 2.5vw, 2.5rem); }
   .header-logo-img { display: block; height: clamp(60px, 5vw, 100px); width: auto; }
   .site-nav { margin-left: auto; }
-  .header-actions { margin-left: clamp(0.5rem, 1.5vw, 1.5rem); }
-  .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-left: clamp(0.5rem, 1.5vw, 1.5rem); }
   @media (max-width: 380px) {
     .header-logo-img { height: 38px !important; }
   }
@@ -99,14 +81,12 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
   }
   .nav-link:hover { text-decoration: underline; }
   .nav-list :global(.nav-cta) { padding: 0.55rem 1.2rem; font-size: clamp(1.05rem, 1.3vw, 1.35rem); }
-  /* Soulignement seul (pas de changement de couleur) : le bleu profond utilisé ailleurs
-     pour l'état actif tombe sous le seuil AA sur une partie du dégradé (voir plus haut). */
+  /* Pas de bleu pour la page active : il passe sous le seuil AA sur la partie lavande du dégradé. */
   .nav-link[aria-current="page"] {
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }
 
-  /* Bouton burger : masqué au-dessus du point de rupture, la nav reste inline comme avant. */
   .nav-toggle {
     display: none;
     align-items: center;
@@ -121,9 +101,7 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
     cursor: pointer;
     flex-shrink: 0;
   }
-  /* Icône 3 barres en pur CSS (pas d'image) : la barre du milieu est l'élément lui-même,
-     ::before/::after posent les deux autres — se transforme en croix quand le panneau est
-     ouvert (transition neutralisée globalement si mouvement réduit, voir global.css). */
+  /* Trois barres (l'élément + ::before/::after) qui deviennent une croix à l'ouverture. */
   .nav-toggle-box, .nav-toggle-box::before, .nav-toggle-box::after {
     display: block;
     position: absolute;
@@ -138,13 +116,9 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
   .nav-toggle[aria-expanded="true"] .nav-toggle-box::before { transform: translateY(0) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] .nav-toggle-box::after { transform: translateY(0) rotate(-45deg); }
 
-  /* Petits écrans : logo + bouton burger sur une seule ligne (en-tête compact), le menu
-     devient un panneau déroulant sous l'en-tête, fermé par défaut (display:none le sort
-     aussi du parcours clavier — pas besoin de dupliquer avec [hidden]). */
-  /* Menu burger jusqu'à 1320px : au-delà, logo + liens + 2 boutons tiennent sur une ligne. */
+  /* Menu burger jusqu'à 1320px : au-delà, logo, liens et boutons tiennent sur une ligne. */
   @media (max-width: 1320px) {
     #site-header { padding-block: 0.65rem; }
-    /* Logo le plus grand possible sans chevaucher le burger + l'engrenage (390px testé). */
     .header-logo-img { height: clamp(44px, 7vw, 64px); }
     .site-bar { gap: 0.75rem; }
     .nav-toggle { display: inline-flex; }
@@ -222,7 +196,7 @@ const isCurrent = (href: string) => (href.replace(/\/+$/, '') || '/') === curren
       if (!panel.contains(target) && target !== toggle && !toggle.contains(target)) closeMenu();
     });
 
-    // Repasser au-dessus de 1320px (rotation d'écran, redimensionnement) : état propre.
+    // Repasser en affichage large referme le panneau.
     desktopQuery.addEventListener('change', (e) => { if (e.matches) closeMenu(); });
   }
 </script>

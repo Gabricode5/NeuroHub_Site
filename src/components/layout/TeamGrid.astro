@@ -1,22 +1,15 @@
 ---
-// Grille des membres / conseil d'administration. Photos à ajouter : voir README.
 import HelloAssoCard from '../blocks/HelloAssoCard.astro';
 import { porteurs as content, helloassoCards } from '../../data/content';
 import { site } from '../../data/site';
 import { accent } from '../../lib/accents';
 
-// Anneau de couleur différent pour chaque membre (couleurs du logo, retour du 06/11/2026),
-// numéroté sur l'ensemble des deux groupes pour ne jamais répéter deux voisins.
+// Un anneau de couleur par membre, compté sur les deux groupes pour ne pas répéter de voisin.
 const allMembers = [...content.board, ...content.benefactors];
-// Gabriel Guery : jaune pâle, pour ne pas reprendre le bleu de Pascaline (retour du 06/11/2026).
 const ringByName: Record<string, string> = { 'Gabriel Guery': '#FCE588' };
 const ring = (name: string) => ringByName[name] ?? accent(allMembers.findIndex((m) => m.name === name)).bar;
 
-// Accents individuels demandés par la présidente (retours du 17/09/2026) : violet pour
-// Frédéric Bonniot, rose pour Inès Ramdani. Les autres membres gardent le bandeau bleu
-// neutre existant (non précisé par la présidente, donc laissé inchangé). Nuances choisies
-// pour rester largement au-dessus du seuil AA (≥4.5:1) avec les initiales blanches, aux
-// deux extrémités du dégradé — vérifié : 5.7:1 et 10.95:1 (violet), 4.7:1 et 9.57:1 (rose).
+// Fond des initiales (membres sans photo), ≥ 4.5:1 avec le blanc.
 const accentByName: Record<string, string> = {
   'Frédéric Bonniot': 'from-[#7C3AED] to-[#4C1D95]',
   'Inès Ramdani': 'from-[#E11D48] to-[#881337]'
@@ -52,13 +45,11 @@ const accentByName: Record<string, string> = {
   </div>
 ))}
 
-{/* Adhésion : carte avec bouton vers HelloAsso (retour du 01/12/2026), lien dans site.ts. */}
 <div class="mt-12">
   <HelloAssoCard card={helloassoCards.adhesion} href={site.helloasso.adhesion} variant="orange" />
 </div>
 
 <style>
-  /* Portraits en cercle (initiales en attendant les photos), nom et rôle centrés dessous. */
   .team-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
   .team-member { text-align: center; }
   .team-avatar {

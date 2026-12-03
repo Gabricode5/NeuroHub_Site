@@ -1,9 +1,4 @@
 ---
-// Source : fiche projet officielle de l'association (PDF, page 2).
-// Fond : photo « oip.jpg.webp » (ville végétalisée, retour du 26/10/2026) sous un voile dégradé
-// bleu → violet, plus dense derrière le titre pour garder le titre blanc lisible. Image source
-// en basse définition (474px) : légèrement floutée pour masquer la pixellisation ;
-// les raisons et les modes de soutien sont posés sur des cartes blanches opaques.
 import Button from '../ui/Button.astro';
 import { pourquoiSoutenir as content } from '../../data/content';
 import { accent } from '../../lib/accents';
@@ -57,6 +52,7 @@ import { accent } from '../../lib/accents';
 
 <style>
   .support { position: relative; overflow: hidden; isolation: isolate; }
+  /* Photo source en 474 px : floutée pour masquer la pixellisation. */
   .support-bg { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); object-fit: cover; z-index: -2; filter: blur(3px); }
   .support-veil {
     position: absolute; inset: 0; z-index: -1;
@@ -80,8 +76,6 @@ import { accent } from '../../lib/accents';
   .support-ways { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
   @media (min-width: 48rem) { .support-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .support-way {
-    /* Fond vert clair (retours des 26/10 et 05/11/2026), bande arc-en-ciel conservée ;
-       texte encre (≥ 11:1). */
     padding: 1.75rem 1.85rem; background: #D4EDC4; color: var(--color-ink);
     border-top: 6px solid transparent;
     border-image: linear-gradient(90deg, #00B6FF, #7C3AED, #FF005D, #FF8A3D, #8DC63F) 1;
@@ -92,7 +86,7 @@ import { accent } from '../../lib/accents';
     display: inline-flex; align-items: center; justify-content: center;
     width: 3rem; height: 3rem; border-radius: 999px; background: #fff; font-size: 1.5rem;
   }
-  .support-way-title { margin: 0.9rem 0 0.5rem; font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; color: #000; }
+  .support-way-title { margin: 0.9rem 0 0.5rem; font-size: 1.75rem; font-weight: 700; color: #000; }
 
   :global(body.high-contrast) .support-veil { background: #000; }
 </style>

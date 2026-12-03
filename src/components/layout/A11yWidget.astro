@@ -1,5 +1,3 @@
-{/* Outils d'accessibilité : engrenage seul tout au bout à droite du bandeau d'en-tête,
-    qui ouvre un panneau d'options sous le bandeau. */}
 <div class="a11y-menu">
   <button id="a11y-toggle" type="button" class="a11y-toggle" aria-expanded="false" aria-controls="a11y-options">
     <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -19,8 +17,6 @@
 
 <style>
   .a11y-menu { position: relative; flex-shrink: 0; }
-  /* Engrenage seul, sans cadre : encre foncée (≥5.7:1 sur tout le dégradé du bandeau),
-     zone cliquable de 44px conservée. */
   .a11y-toggle {
     display: inline-flex;
     align-items: center;
@@ -56,7 +52,7 @@
   const systemReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const savedRaw = localStorage.getItem(key);
   const saved = savedRaw ? JSON.parse(savedRaw) : { classes: systemReducedMotion ? ['motion-off'] : [], scale: 0 };
-  // Ignore les réglages retirés (ex. ancien mode « dyslexie ») encore mémorisés.
+  // Ignore d'anciens réglages encore mémorisés.
   saved.classes = saved.classes.filter((c: string) => trackedClasses.includes(c));
   for (const c of saved.classes) root.classList.add(c); document.documentElement.style.fontSize = `${100 + saved.scale * 10}%`;
   document.querySelectorAll<HTMLButtonElement>('[data-a11y]').forEach(b => { if (saved.classes.includes(b.dataset.a11y)) b.setAttribute('aria-pressed', 'true'); });

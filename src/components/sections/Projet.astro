@@ -2,13 +2,10 @@
 import Section from '../layout/Section.astro';
 import { projet as content } from '../../data/content';
 import { accents } from '../../lib/accents';
-// Pictogrammes repris de la fiche projet (livre, engrenages, boussole, groupe) : décoratifs,
-// masqués aux lecteurs d'écran.
 const icons = ['📖', '🛠️', '🧭', '🤝'];
-// Bleu, orange, violet, turquoise (le rose vif de la 2e carte remplacé par l'orange).
 const cardAccents = [accents[0], accents[4], accents[2], accents[3]];
 ---
-<Section id="projet" divider eyebrow={content.eyebrow} title={content.title}>
+<Section id="projet" divider title={content.title}>
   <ul class="home-pillars reveal-grid">
     {content.pillars.map((pillar, i) => (
       <li style={`--accent:${cardAccents[i].bar}`}>

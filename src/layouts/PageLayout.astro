@@ -1,15 +1,12 @@
 ---
-// Squelette commun à toutes les pages : en-tête (avec l'engrenage d'accessibilité),
-// contenu, pied de page. Les pages n'ont plus qu'à fournir un titre et leur contenu.
 import Base from './Base.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { site } from '../data/site';
 
 interface Props {
-  /** Titre de l'onglet ; le nom du site est ajouté automatiquement. Sans titre : accueil. */
+  /** Suivi du nom du site ; sans titre, titre de l'accueil. */
   title?: string;
-  /** Description de la page (résultats Google, aperçus de partage). */
   description?: string;
 }
 const { title, description } = Astro.props;

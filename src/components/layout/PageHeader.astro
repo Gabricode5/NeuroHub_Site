@@ -1,11 +1,8 @@
 ---
-// Bandeau de titre d'une page interne : H1 + intro (pas de label eyebrow, voir passe "dé-IA-iser").
 interface Props {
-  /** Non affiché visuellement ; conservé pour un usage futur éventuel. */
-  eyebrow: string;
   title: string;
   intro?: string;
-  /** Titre visible uniquement par les lecteurs d'écran (pas de bandeau à l'écran). */
+  /** Titre réservé aux lecteurs d'écran, sans bandeau. */
   hidden?: boolean;
 }
 const { title, intro, hidden = false } = Astro.props;

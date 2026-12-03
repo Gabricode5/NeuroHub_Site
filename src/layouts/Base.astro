@@ -6,19 +6,17 @@ import { site } from '../data/site';
 
 interface Props {
   title?: string;
-  /** Description de la page (résultats Google, aperçus de partage). */
   description?: string;
 }
 const { title = site.title, description = site.description } = Astro.props;
 
-// Référencement (retour du 03/12/2026). Adresse officielle de la page : domaine en www
-// (astro.config.mjs), sans barre finale, comme les liens du menu.
+// Sans barre finale, comme les liens du menu.
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonical = new URL(path, Astro.site).href;
 const shareImage = new URL(site.shareImage, Astro.site).href;
 const isHome = path === '/';
 
-// Données structurées (schema.org) : décrivent l'association à Google, sur l'accueil.
+// Fiche schema.org de l'association, sur l'accueil.
 const jsonLd = isHome
   ? JSON.stringify({
       '@context': 'https://schema.org',
@@ -55,7 +53,6 @@ const jsonLd = isHome
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    {/* Aperçu au partage (Facebook, LinkedIn, WhatsApp…) et sur X. */}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={site.title} />

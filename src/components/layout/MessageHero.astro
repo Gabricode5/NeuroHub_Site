@@ -1,13 +1,11 @@
 ---
-// En-tête plein écran à messages (page collège-lycée, retour du 01/12/2026) : même photo et
-// même hauteur que l'accueil, avec les bulles du visuel « Schéma_image_collège » refaites en
-// vrai texte. Elles ne sont jamais coupées : posées comme sur le visuel en écran large,
-// empilées sur mobile. Lisibles par les lecteurs d'écran (liste), photo décorative.
+// En-tête plein écran avec des bulles de texte sur une photo (page collège-lycée).
+// Bulles en vrai texte : jamais rognées, et lues par les lecteurs d'écran.
 import { rich } from '../../lib/rich';
 
 interface Props {
   photo: { src: string; srcSmall?: string; smallWidth?: number; width: number; height: number };
-  /** Messages dans l'ordre du visuel : haut gauche, haut droite, centre, bas gauche, bas droite. */
+  /** Dans l'ordre : haut gauche, haut droite, centre, bas gauche, bas droite. */
   messages: string[];
   label: string;
 }
@@ -36,14 +34,12 @@ const { photo, messages, label } = Astro.props;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    /* Comme l'accueil : tout l'écran sous le bandeau (hauteur réelle mesurée par ScrollFX). */
     min-height: calc(100svh - var(--header-height));
     display: flex;
     align-items: center;
     border-bottom: 1px solid var(--color-blue-soft);
   }
   .msg-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  /* Voile léger : la photo reste lumineuse, les bulles ressortent. */
   .msg-hero-veil { position: absolute; inset: 0; z-index: -1; background: rgba(16, 42, 78, 0.18); }
 
   .msg-hero-list {
@@ -53,7 +49,6 @@ const { photo, messages, label } = Astro.props;
     width: 100%;
     display: grid;
     gap: 1rem;
-    /* Mobile : bulles empilées, centrées, pas plus larges qu'une colonne de lecture. */
     grid-template-columns: minmax(0, 30rem);
     justify-content: center;
   }
@@ -71,7 +66,7 @@ const { photo, messages, label } = Astro.props;
     text-wrap: balance;
   }
 
-  /* Écran large : bulles disposées comme sur le visuel d'origine (5 zones). */
+  /* Écran large : bulles aux quatre coins et au centre. */
   @media (min-width: 44rem) {
     .msg-hero-list {
       padding-block: clamp(2rem, 6vh, 4rem);

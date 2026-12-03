@@ -12,8 +12,7 @@ export default {
         ink: 'rgb(var(--color-ink-rgb) / <alpha-value>)'
       },
       fontFamily: {
-        sans: ['Lexend', 'Arial', 'sans-serif'],
-        serif: ['Lexend', 'Arial', 'sans-serif']
+        sans: ['Lexend', 'Arial', 'sans-serif']
       }
     }
   }

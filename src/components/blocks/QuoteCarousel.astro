@@ -1,8 +1,6 @@
 ---
-// Citations qui défilent (page association) : encart bleu ciel + dessin « papillon livre 2 »
-// d'Inès Ramdani. Défilement automatique toutes les 10 s (sans bouton lecture/pause, retour du
-// 26/10/2026), arrêt au survol / au focus, flèches précédent-suivant, pas de défilement
-// automatique si mouvement réduit (préférence système ou bouton « Réduire les animations »).
+// Citations qui défilent toutes les 10 s. Pause au survol et au focus, aucun défilement
+// automatique si les animations sont réduites.
 interface Props {
   quotes: { text: string; author: string }[];
   image?: string;
@@ -56,9 +54,7 @@ const { quotes, image } = Astro.props;
     align-items: center;
     padding-block: clamp(2.5rem, 6vh, 4.5rem);
   }
-  /* Dessin centré verticalement sur le texte de la citation (retour du 05/11/2026) : la boîte
-     s'efface de la grille (display: contents) pour que citation, dessin et flèches aient
-     chacun leur case ; les flèches passent sous la citation. */
+  /* display: contents pour placer citation, dessin et flèches dans la même grille. */
   .quotes-box { display: contents; }
   .quotes-slides { grid-area: text; }
   .quotes-controls { grid-area: controls; }
@@ -68,12 +64,10 @@ const { quotes, image } = Astro.props;
     .quotes-inner { grid-template-columns: minmax(0, 1fr) 13rem; grid-template-areas: "text art" "controls ."; column-gap: 3rem; row-gap: 0; }
   }
   .quotes-slides { display: grid; }
-  /* Toutes les citations dans la même cellule : la hauteur de l'encart suit la plus longue,
-     rien ne saute au changement de citation. */
+  /* Citations superposées : l'encart prend la hauteur de la plus longue, rien ne saute. */
   .quotes-slide { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; justify-content: center; }
   .quotes-slide[hidden] { display: flex; visibility: hidden; }
   .quotes-slide blockquote {
-    font-family: var(--font-serif);
     font-style: italic;
     font-size: clamp(1.25rem, 2.1vw, 1.65rem);
     line-height: 1.5;
@@ -81,7 +75,7 @@ const { quotes, image } = Astro.props;
     hyphens: manual;
   }
   @media (max-width: 40rem) { .quotes-slide blockquote { text-align: left; } }
-  .quotes-mark { font-family: var(--font-serif); font-style: normal; font-size: 1.6em; line-height: 0; vertical-align: -0.2em; color: #6D28D9; margin-right: 0.15em; }
+  .quotes-mark { font-style: normal; font-size: 1.6em; line-height: 0; vertical-align: -0.2em; color: #6D28D9; margin-right: 0.15em; }
   .quotes-mark-end { margin: 0 0 0 0.15em; }
   .quotes-slide figcaption { margin-top: 1rem; font-weight: 700; color: var(--color-blue-deep); }
   @media (prefers-reduced-motion: no-preference) {
@@ -115,7 +109,6 @@ const { quotes, image } = Astro.props;
     let index = 0;
     let timer: number | undefined;
     let hovered = false;
-    // Pas de défilement automatique si mouvement réduit (les flèches restent disponibles).
     let paused =
       matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('motion-off');
 
@@ -130,7 +123,7 @@ const { quotes, image } = Astro.props;
       if (paused || hovered) return;
       timer = window.setInterval(() => show(index + 1), 10000);
     };
-    // Annonce des changements aux lecteurs d'écran seulement quand rien ne défile tout seul.
+    // Annonce aux lecteurs d'écran seulement quand rien ne défile tout seul.
     const syncLive = () => live?.setAttribute('aria-live', paused ? 'polite' : 'off');
 
     box.querySelector('[data-prev]')?.addEventListener('click', () => { show(index - 1); start(); });

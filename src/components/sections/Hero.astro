@@ -3,9 +3,6 @@ import Button from '../ui/Button.astro';
 import { hero } from '../../data/content';
 ---
 <section id="accueil" class="hero home-hero">
-  {/* Fond : photo de salle de classe (retour du 26/10/2026) sous un voile bleu profond →
-      violet. Le titre et l'invitation à défiler sont en blanc sur la partie la plus dense du
-      voile ; l'encadré reste une carte blanche opaque (texte encre). */}
   <img
     src="/images/soutenir-bg.webp"
     srcset="/images/soutenir-bg-900.webp 900w, /images/soutenir-bg.webp 1774w"
@@ -21,7 +18,6 @@ import { hero } from '../../data/content';
 
   <div class="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[1.35fr_.65fr] lg:items-center">
     <div>
-      {/* Titre = la phrase-mission de la fiche projet, en gros et en gras (retour du 26/10/2026). */}
       <h1 class="home-hero-title">{hero.lead}</h1>
       <svg class="hero-underline mt-5" width="220" height="14" viewBox="0 0 220 14" fill="none" aria-hidden="true" focusable="false">
         <path pathLength="100" d="M4 8c20-6 40 6 60 0s40-6 60 0 40 6 60 0 30-6 32 0" stroke="url(#heroLineGrad)" stroke-width="4" stroke-linecap="round" />
@@ -38,7 +34,7 @@ import { hero } from '../../data/content';
       </div>
     </div>
     <div class="relative">
-      {/* Dessin d'Inès Ramdani (papillon et livre) : décoratif, ignoré des lecteurs d'écran. */}
+      {/* Dessin d'Inès Ramdani. */}
       <img src="/images/papillion.png" width="575" height="504" alt="" class="home-hero-art" loading="eager" decoding="async" />
       <div class="home-hero-card">
         <p class="m-0 text-xl leading-relaxed md:text-[1.35rem]">{hero.intentionText}</p>
@@ -46,8 +42,6 @@ import { hero } from '../../data/content';
     </div>
   </div>
 
-  {/* Invitation à défiler : lien vers la section suivante, flèche animée (rebond doux),
-      immobile si mouvement réduit (préférence système ou bouton « Réduire les animations »). */}
   <a href={hero.scrollCue.href} class="scroll-cue">
     <span>{hero.scrollCue.label}</span>
     <svg class="scroll-cue-arrow" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
@@ -59,8 +53,7 @@ import { hero } from '../../data/content';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    /* Première partie en pleine page : tout l'écran sous le bandeau (hauteur réelle du
-       bandeau mesurée par ScrollFX). */
+    /* --header-height est mis à jour par ScrollFX avec la hauteur réelle du bandeau. */
     min-height: calc(100svh - var(--header-height));
     display: flex;
     flex-direction: column;
@@ -82,8 +75,7 @@ import { hero } from '../../data/content';
     color: #fff;
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   }
-  /* Le dessin touche l'encadré sans être caché par lui : le chevauchement (-0.75rem) reste
-     dans la marge transparente du bas de l'image, même en petit format (retour du 30/11/2026). */
+  /* Le chevauchement reste dans la marge transparente du bas du dessin. */
   .home-hero-art { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto -0.75rem; }
   .home-hero-card {
     position: relative;

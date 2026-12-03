@@ -1,4 +1,3 @@
-// Plan du site pour les moteurs de recherche (retour du 03/12/2026), servi à /sitemap.xml.
 // Ajouter ici toute nouvelle page publique.
 import type { APIRoute } from 'astro';
 

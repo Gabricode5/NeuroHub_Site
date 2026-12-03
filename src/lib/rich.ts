@@ -1,11 +1,8 @@
-// Mise en forme minimale des textes éditoriaux de data/content.ts :
-// **gras** → <strong>, *italique* → <em>. Le reste est échappé (pas de HTML brut).
+// **gras** → <strong>, *italique* → <em>. Le reste est échappé.
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Typographie française : espace insécable avant : ; ? ! » et après «, pour que la
-// ponctuation ne se retrouve jamais seule en début de ligne. Les textes de content.ts
-// contiennent déjà ces espaces insécables ; ceci couvre les textes ajoutés plus tard.
+// Espace insécable avant : ; ? ! » et après «, pour ne pas renvoyer la ponctuation à la ligne.
 const frenchSpaces = (text: string) =>
   text.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
 

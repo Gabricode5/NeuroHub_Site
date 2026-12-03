@@ -8,8 +8,8 @@ import { accent } from '../../lib/accents';
 // Anneau de couleur différent pour chaque membre (couleurs du logo, retour du 06/11/2026),
 // numéroté sur l'ensemble des deux groupes pour ne jamais répéter deux voisins.
 const allMembers = [...content.board, ...content.benefactors];
-// Gaby (Gabriel Guery) : jaune pâle, pour ne pas reprendre le bleu de Pascaline (retour du 06/11/2026).
-const ringByName: Record<string, string> = { Gaby: '#FCE588' };
+// Gabriel Guery : jaune pâle, pour ne pas reprendre le bleu de Pascaline (retour du 06/11/2026).
+const ringByName: Record<string, string> = { 'Gabriel Guery': '#FCE588' };
 const ring = (name: string) => ringByName[name] ?? accent(allMembers.findIndex((m) => m.name === name)).bar;
 
 // Accents individuels demandés par la présidente (retours du 17/09/2026) : violet pour

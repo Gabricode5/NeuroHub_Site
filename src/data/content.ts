@@ -82,7 +82,7 @@ export const porteurs = {
     { name: 'Inès Ramdani', role: 'Soutien et participation à la co-construction du projet du collège, créatrice du logo de l’association',
       initials: 'IR', photo: '/images/membres/ines-ramdani.webp' },
     { name: 'Lionel Monbrison', role: 'Soutien et participation à la co-construction du projet du collège, référent pédagogique', initials: 'LM', photo: '/images/membres/lionel-monbrison.webp' },
-    { name: 'Gaby', role: 'Créateur du site Internet', initials: 'G', photo: '/images/membres/gabriel-guery.webp' }
+    { name: 'Gabriel Guery', role: 'Créateur du site Internet', initials: 'GG', photo: '/images/membres/gabriel-guery.webp' }
   ] as TeamMember[]
 };
 

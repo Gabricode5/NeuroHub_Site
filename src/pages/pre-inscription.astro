@@ -3,6 +3,6 @@ import PageLayout from '../layouts/PageLayout.astro';
 import StandardPage from '../components/layout/StandardPage.astro';
 import { preinscriptionPage as page } from '../data/content';
 ---
-<PageLayout title={page.navLabel}>
+<PageLayout title={page.navLabel} description={page.description}>
   <StandardPage page={page} />
 </PageLayout>

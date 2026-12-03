@@ -9,11 +9,19 @@ export interface NavLink {
 
 export const site = {
   title: 'Collège de la Neurodiversité',
-  description: 'Projet d’établissement éducatif et inclusif pour adolescents adapté aux profils neuro-atypiques.',
+  // Référencement (retour du 03/12/2026) : titre et description de l'accueil dans Google et
+  // dans les aperçus de partage. Chaque page interne a sa description dans content.ts.
+  homeTitle: 'Collège de la Neurodiversité · Collège-lycée inclusif pour les profils neuro-atypiques',
+  description: 'Collège-lycée inclusif pour les jeunes de 10 à 18 ans, y compris les profils neuro-atypiques (TSA, TDAH, DYS). Ouverture prévue en septembre 2027.',
+  // Image d'aperçu au partage (WhatsApp, Facebook, LinkedIn…), 1200 × 630.
+  shareImage: '/images/apercu-partage.jpg',
   logoIconSrc: '/images/logo-icon.png',
 
   // N° RNA (répertoire national des associations) : source fiche projet officielle.
   legalLine: 'Collège de la neurodiversité · N° RNA : W912017337',
+
+  // N° RNA seul, pour les données structurées (référencement).
+  rna: 'W912017337',
 
   contactEmail: 'collegedelaneurodiversite@gmail.com',
 

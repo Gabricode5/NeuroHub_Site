@@ -139,6 +139,8 @@ export interface PageSubsection {
 export interface SitePage {
   navLabel: string;
   route: string;
+  /** Description de la page dans Google et les aperçus de partage (~150 caractères). */
+  description: string;
   title: string;
   eyebrow: string;
   intro?: string;
@@ -163,6 +165,7 @@ export interface SitePage {
 export const associationPage: SitePage = {
   navLabel: 'L’association',
   route: '/association',
+  description: 'Association loi 1901, le Collège de la Neurodiversité agit pour une société qui accueille la neurodiversité : vision, principes, gouvernance, adhésion.',
   title: 'L’association',
   eyebrow: 'Notre structure',
   // Titre masqué à l'écran (gardé pour les lecteurs d'écran) ; tous les textes sur toute la
@@ -240,6 +243,7 @@ export const associationPage: SitePage = {
 export const collegePage: SitePage = {
   navLabel: 'Le collège-lycée',
   route: '/college',
+  description: 'Un collège-lycée pour tous les profils : pédagogie individualisée et portée par les projets, pour les jeunes de 10 à 18 ans, y compris neuro-atypiques.',
   title: 'Le collège-lycée',
   eyebrow: 'Le projet éducatif',
   // Titre masqué à l'écran (gardé pour les lecteurs d'écran), image pleine page, textes
@@ -396,6 +400,7 @@ export const collegePage: SitePage = {
 export const soutenirPage: SitePage = {
   navLabel: 'Nous soutenir',
   route: '/soutenir',
+  description: 'Soutenez l’ouverture du Collège de la Neurodiversité : don en ligne, dons en nature, bénévolat et mécénat de compétences.',
   title: 'Agir et nous soutenir',
   eyebrow: 'Construisons ensemble',
   // Textes justifiés, bouton « Nous contacter » en fin de page (retour du 05/11/2026).
@@ -466,6 +471,7 @@ export const contact = {
 export const preinscriptionPage: SitePage = {
   navLabel: 'Pré-inscription',
   route: '/pre-inscription',
+  description: 'Pré-inscrivez votre enfant au Collège de la Neurodiversité pour l’année scolaire 2027-2028, grâce au formulaire en ligne.',
   title: 'Pré-inscription',
   eyebrow: 'Rentrée 2027',
   wideText: true,
@@ -477,6 +483,7 @@ export const preinscriptionPage: SitePage = {
 export const contactPage: SitePage = {
   navLabel: 'Contact',
   route: '/contact',
+  description: 'Une question, une pré-inscription, une envie de nous soutenir ? Écrivez à l’association du Collège de la Neurodiversité.',
   title: 'Nous contacter',
   eyebrow: 'Contact',
   wideText: true,

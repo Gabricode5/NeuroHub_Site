@@ -64,6 +64,15 @@ Le formulaire de la page Contact envoie les messages par [Web3Forms](https://web
 
 `npm run build` produit le site statique dans `dist/`, à publier tel quel (Netlify, Vercel, GitHub Pages…).
 
+## Référencement (SEO)
+
+- **Titre et description de l'accueil**, **image d'aperçu au partage** → `homeTitle`, `description`, `shareImage` dans `src/data/site.ts`.
+- **Description de chaque page** (résultats Google, aperçus WhatsApp/Facebook/LinkedIn) → champ `description` de la page dans `src/data/content.ts` (environ 150 caractères).
+- Le gabarit `src/layouts/Base.astro` ajoute à chaque page l'adresse officielle (canonical), les balises de partage (Open Graph) et, sur l'accueil, la fiche de l'association pour Google (JSON-LD).
+- **Plan du site** : `/sitemap.xml`, généré par `src/pages/sitemap.xml.ts` (ajouter toute nouvelle page à la liste). `public/robots.txt` l'indique aux moteurs.
+- L'adresse officielle du site est `site` dans `astro.config.mjs`.
+- À faire une fois en ligne : déclarer le site et `sitemap.xml` sur Google Search Console.
+
 ## Accessibilité
 
 - Structure sémantique, lien d'évitement, focus visibles, navigation clavier.

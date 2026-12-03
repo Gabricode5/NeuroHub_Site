@@ -7,13 +7,15 @@ import Footer from '../components/layout/Footer.astro';
 import { site } from '../data/site';
 
 interface Props {
-  /** Titre de l'onglet ; le nom du site est ajouté automatiquement. */
+  /** Titre de l'onglet ; le nom du site est ajouté automatiquement. Sans titre : accueil. */
   title?: string;
+  /** Description de la page (résultats Google, aperçus de partage). */
+  description?: string;
 }
-const { title } = Astro.props;
-const fullTitle = title ? `${title} · ${site.title}` : site.title;
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : site.homeTitle;
 ---
-<Base title={fullTitle}>
+<Base title={fullTitle} description={description}>
   <Header />
   <main id="contenu"><slot /></main>
   <Footer />
